@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100e11">
+  <meta name="description" content="15道日常选择，揭开你的隐藏人设。你的封印，正在松动。测测你是哪种嘉豪或嘉欣。">
+  <meta property="og:title" content="测测你是哪种嘉豪 · 嘉欣">
+  <meta property="og:description" content="15道日常选择，唤醒8种隐藏人格。你的封印，正在松动。">
+  <meta property="og:type" content="website">
+  <title>测测你是哪种嘉豪 · 嘉欣｜觉醒档案</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css?v=78be010541">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="觉醒档案首页"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 16 16 30 3 16Z M16 8 23 16 16 24 9 16Z M16 0V32M0 16H32"/></svg><span>觉醒档案<small>AWAKENING ARCHIVE</small></span></a>
+    <div class="header-actions"><button id="music-toggle" class="account-button" type="button" aria-pressed="false">音乐</button></div>
+  </header>
+  <main id="app"></main>
+  <footer class="site-footer"><span>每个人，都有尚未解封的一面。</span><span>趣味测试 · 仅供娱乐</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="poster-dialog" aria-labelledby="poster-title">
+    <div class="dialog-header"><h2 id="poster-title">你的觉醒凭证</h2><button class="icon-button" id="close-poster" aria-label="关闭身份卡">×</button></div>
+    <p class="poster-hint">长按或下载图片分享。卡片下方是小红书主页二维码。</p>
+    <img id="poster-image" alt="你的专属觉醒身份卡">
+    <a id="download-poster" class="button primary" download="我的觉醒档案.png">下载身份卡</a>
+  </dialog>
+  <script type="module" src="music.mjs?v=9198778174"></script>
+  <script type="module" src="app.mjs?v=pages-1"></script>
+</body>
+</html>
