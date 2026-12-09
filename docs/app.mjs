@@ -153,9 +153,9 @@ async function makePoster(type){
   ctx.fillStyle=type.accent;ctx.font='23px sans-serif';ctx.fillText(type.tags.join('   ·   '),540,1061);
   ctx.fillStyle='#e0d1c6';ctx.font='34px "Songti SC", "STSong", serif';let y=1170;for(const line of type.inscription.split('\n'))y=wrapText(ctx,line,540,y,870,53);
   const profileCode=new Image();
-  profileCode.src='assets/xiaohongshu-profile.jpg';
+  profileCode.src='assets/xiaohongshu-profile.jpg?v=20261209';
   await profileCode.decode();
-  ctx.drawImage(profileCode,95,75,800,800,392,1290,296,296);
+  ctx.drawImage(profileCode,392,1290,296,296);
   ctx.fillStyle='#f2e4dc';
   ctx.font='29px sans-serif';
   ctx.fillText('小红书 · 小羊的AI笔记',540,1622);
