@@ -1,8 +1,8 @@
-import {questions,types,calculateResult} from './quiz-content.mjs';
+import {questions,types,calculateResult} from './quiz-content.mjs?v=3';
 const TOTAL=questions.length;
 
 const app=document.querySelector('#app');
-const storageKey='awakening-archive-v2';
+const storageKey = 'awakening-archive-v3';
 let advanceTimer;
 let mode='home', index=0, toastTimer, transitionTimer;
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -11,8 +11,24 @@ const fresh=(lastResult='')=>({lastResult,answers:Array(TOTAL).fill(null),orders
 let session=readSession();
 function readSession(){
   try{
-    const v=JSON.parse(localStorage.getItem(storageKey));
-    if(v?.answers?.length===15&&v.answers.every(a=>a===null||Number.isInteger(a)&&a>=0&&a<4)&&v.orders?.length===15&&v.orders.every(a=>Array.isArray(a)&&a.length===4&&[...new Set(a)].sort().join('')==='0123')) return {...v,cursor:Math.max(0,Math.min(14,Number(v.cursor)||0))};
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (!saved) {
+      // Old option indexes belong to a different quiz. Only the last identity carries over.
+      const previous = JSON.parse(localStorage.getItem('awakening-archive-v2'));
+      const answers = previous?.answers;
+      if (Array.isArray(answers) && answers.includes(null) && answers.some(Number.isInteger)) {
+        notify('题目已更新，这次从第 1 题开始。');
+      }
+      return fresh(previous?.lastResult);
+    }
+    const validAnswers = Array.isArray(saved.answers) && saved.answers.length === TOTAL &&
+      saved.answers.every(answer => answer === null || (Number.isInteger(answer) && answer >= 0 && answer < 4));
+    const validOrders = Array.isArray(saved.orders) && saved.orders.length === TOTAL &&
+      saved.orders.every(order => Array.isArray(order) && order.length === 4 &&
+        [0, 1, 2, 3].every(value => order.includes(value)));
+    if (validAnswers && validOrders) {
+      return {...saved, cursor: Math.max(0, Math.min(TOTAL - 1, Number(saved.cursor) || 0))};
+    }
   }catch{}
   return fresh();
 }
@@ -42,7 +58,7 @@ function renderHome(){
   document.documentElement.style.setProperty('--accent','#cf4c59');
   const completed=session.answers.filter(v=>v!==null).length;
   const hasReport=completed===TOTAL||types.some(type=>type.id===session.lastResult);
-  app.innerHTML=`<section class="cover page-enter" aria-labelledby="cover-title"><div class="cover-main"><div class="cover-copy"><p class="eyebrow">THE UNSEALING · 隐藏人格测试</p><h1 id="cover-title"><span class="intro">测测你是哪种</span>嘉豪<span class="hero-dot">·</span>嘉欣</h1><p class="cover-description">15道日常选择，揭开你的隐藏人设。<br>那些未曾说出口的设定，早已写进灵魂。</p><div class="cover-stats"><div><strong>15</strong><span>道日常选择</span></div><div><strong>8</strong><span>重隐藏身份</span></div><div><strong>3</strong><span>分钟解封</span></div></div><div class="cover-action"><button class="button primary" id="start">${completed>0&&completed<15?'继续解封':'开启觉醒仪式'} <span class="seal-small" aria-hidden="true"></span></button>${hasReport?'<button class="text-button" id="last-result">查看上次档案</button>':''}</div><p class="cover-whisper">${completed>0&&completed<15?`上次已完成 ${completed} / 15 题 · 进度已保留`:'不需要懂梗，凭直觉作答。'}</p></div><div class="cover-art">${sigil('hero','cover')}<span class="art-annotation">封印尚稳 · 禁止窥探<br>THE SELF BEYOND THE ORDINARY</span><span class="art-foot">你的封印，正在松动。</span></div></div><div class="cover-rule"><p>有人在等下课。有人在等觉醒。</p><span>答题进度仅保存在当前浏览器</span></div></section>`;
+  app.innerHTML=`<section class="cover page-enter" aria-labelledby="cover-title"><div class="cover-main"><div class="cover-copy"><p class="eyebrow">THE UNSEALING · 隐藏人格测试</p><h1 id="cover-title"><span class="intro">测测你是哪种</span>嘉豪<span class="hero-dot">·</span>嘉欣</h1><p class="cover-description">凭直觉选 15 次，揭开你的隐藏人设。<br>那些未曾说出口的设定，早已写进灵魂。</p><div class="cover-stats"><div><strong>15</strong><span>道直觉题</span></div><div><strong>8</strong><span>重隐藏身份</span></div><div><strong>3</strong><span>分钟解封</span></div></div><div class="cover-action"><button class="button primary" id="start">${completed>0&&completed<15?'继续解封':'开启觉醒仪式'} <span class="seal-small" aria-hidden="true"></span></button>${hasReport?'<button class="text-button" id="last-result">查看上次档案</button>':''}</div><p class="cover-whisper">${completed>0&&completed<15?`上次已完成 ${completed} / 15 题 · 进度已保留`:'不需要懂梗，凭直觉作答。'}</p></div><div class="cover-art">${sigil('hero','cover')}<span class="art-annotation">封印尚稳 · 禁止窥探<br>THE SELF BEYOND THE ORDINARY</span><span class="art-foot">你的封印，正在松动。</span></div></div><div class="cover-rule"><p>有人在等下课。有人在等觉醒。</p><span>答题进度仅保存在当前浏览器</span></div></section>`;
   document.querySelector('#start').addEventListener('click',()=>startQuiz());
   document.querySelector('#last-result')?.addEventListener('click',latestReport);
 }
@@ -52,7 +68,7 @@ function renderQuiz(){
   document.title=`第${index+1}题 · 觉醒档案`;
   const [question,options]=questions[index];
   const order=session.orders[index];
-  app.innerHTML=`<section class="quiz page-enter" aria-labelledby="question-title"><div class="quiz-topline"><span class="eyebrow">THE UNSEALING · 封印解析中</span><span class="quiz-count"><strong>${String(index+1).padStart(2,'0')}</strong> / 15</span></div><div class="progress-track" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="15" aria-valuenow="${index}"><span style="width:${index/15*100}%"></span></div><p class="question-kicker">选最像你第一反应的那项</p><h1 class="question-title" id="question-title">${escapeHTML(question)}</h1><div class="choices" role="radiogroup" aria-labelledby="question-title">${order.map((o,k)=>`<button type="button" class="choice" role="radio" aria-checked="${session.answers[index]===o}" data-option="${o}" tabindex="${session.answers[index]===o||session.answers[index]===null&&k===0?'0':'-1'}"><span class="choice-letter" aria-hidden="true">${'ABCD'[k]}</span><span>${escapeHTML(options[o][0])}</span></button>`).join('')}</div><div class="quiz-nav"><button class="text-button" id="previous" ${index===0?'disabled':''}>上一题</button><button class="text-button" id="pause">暂存并返回首页</button></div><p class="quiz-help" id="answer-status" role="status">点选后自动继续</p></section>`;
+  app.innerHTML=`<section class="quiz page-enter" aria-labelledby="question-title"><div class="quiz-topline"><span class="eyebrow">THE UNSEALING · 封印解析中</span><span class="quiz-count"><strong>${String(index+1).padStart(2,'0')}</strong> / 15</span></div><div class="progress-track" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="15" aria-valuenow="${index}"><span style="width:${index/15*100}%"></span></div><p class="question-kicker">凭直觉，选一个就好</p><h1 class="question-title" id="question-title">${escapeHTML(question)}</h1><div class="choices" role="radiogroup" aria-labelledby="question-title">${order.map((o,k)=>`<button type="button" class="choice" role="radio" aria-checked="${session.answers[index]===o}" data-option="${o}" tabindex="${session.answers[index]===o||session.answers[index]===null&&k===0?'0':'-1'}"><span class="choice-letter" aria-hidden="true">${'ABCD'[k]}</span><span>${escapeHTML(options[o][0])}</span></button>`).join('')}</div><div class="quiz-nav"><button class="text-button" id="previous" ${index===0?'disabled':''}>上一题</button><button class="text-button" id="pause">暂存并返回首页</button></div><p class="quiz-help" id="answer-status" role="status">点选后自动继续</p></section>`;
   app.querySelectorAll('.choice').forEach(b=>{
     b.addEventListener('click',()=>selectOption(Number(b.dataset.option)));
     b.addEventListener('keydown',event=>{

@@ -23,6 +23,7 @@
 .header-actions{display:flex;justify-content:flex-end;gap:8px;min-width:0}
 .header-actions .account-button{min-height:44px;overflow-wrap:anywhere}
 #music-toggle{white-space:nowrap;flex:none}
+.quiz .question-title{min-height:0;text-wrap:balance}
 .quiz .choice{min-width:0}
 .quiz .choice span:last-child{min-width:0;overflow-wrap:anywhere}
 .quiz-nav{border-top:1px solid var(--line);padding-top:12px;gap:8px;flex-wrap:wrap}
@@ -49,7 +50,7 @@
   .brand>span{letter-spacing:.13em}.brand svg{width:24px;flex:none}
   .quiz{padding:24px 16px 30px;width:100%;min-width:0}
   .quiz .progress-track{margin-bottom:25px}
-  .quiz .question-title{font-family:var(--sans);font-weight:700;font-size:22px;min-height:0;overflow-wrap:anywhere}
+  .quiz .question-title{font-size:clamp(20px,6.25vw,22px);overflow-wrap:anywhere}
   .quiz .choices{margin-top:19px;gap:9px}
   .quiz .choice{min-height:58px;padding:11px 13px;font-size:16px;gap:10px}
   .quiz .quiz-nav{margin-top:16px}

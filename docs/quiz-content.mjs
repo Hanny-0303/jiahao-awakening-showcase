@@ -1,20 +1,95 @@
-// Approved editorial content. Internal scoring weights are never shown in the questionnaire.
+// Each choice contributes to several identities. Only the text is shown to players.
 export const questions = [
-  ["朋友带你去一桌人都不认识的饭局。刚坐下，你先干嘛？", [["听听大家在聊什么", ["rain", "flower", "sword"]], ["拿筷子，先吃一口", ["seal", "dj", "hacker"]], ["找旁边的人搭句话", ["dj", "fate", "flower"]], ["问朋友这桌都有谁", ["hacker", "study", "sword"]]]],
-  ["朋友盯着你看了两秒，说：“你今天不太一样。”你脱口而出的是？", [["“我脸上有东西？”", ["hacker", "sword", "rain"]], ["“具体哪儿不一样？”", ["study", "dj", "hacker"]], ["“是不是比昨天好看？”", ["dj", "seal", "fate"]], ["“你这表情，听着不像好事。”", ["flower", "rain", "fate"]]]],
-  ["群里问周六吃什么，十分钟没人回。你会怎么做？", [["先关掉聊天，等别人回", ["seal", "rain", "sword"]], ["“前面不是有人提议吃火锅吗？”", ["hacker", "study", "fate"]], ["私聊问发起人想去哪家", ["flower", "sword", "hacker"]], ["“火锅还是烧烤？直接投票。”", ["dj", "fate", "study"]]]],
-  ["你到商场早了二十分钟，朋友还在路上。你先去哪儿？", [["找张椅子坐着刷手机", ["hacker", "seal", "study"]], ["逛那家从没进去过的店", ["rain", "sword", "dj"]], ["先找到约好的店，看看要不要排队", ["sword", "hacker", "flower"]], ["去朋友等会儿进来的门口", ["fate", "dj", "flower"]]]],
-  ["聚会合照只能留一张。你点保存的是哪张？", [["大家笑得最开心的", ["flower", "fate", "sword"]], ["光线最好、构图最整齐的", ["sword", "rain", "study"]], ["朋友闭眼，表情特别好笑的", ["dj", "hacker", "fate"]], ["自己看起来最不像平时的", ["seal", "dj", "rain"]]]],
-  ["四个人在朋友家拼一张桌子。你最想负责哪一步？", [["把零件摊开，帮大家递东西", ["flower", "sword", "rain"]], ["先看说明书，把顺序讲清楚", ["study", "fate", "hacker"]], ["拿起螺丝刀，先装一条腿", ["dj", "hacker", "seal"]], ["找个装好的部件，检查稳不稳", ["hacker", "study", "sword"]]]],
-  ["生日聚会结束了。第二天有人问好不好玩，你先提哪件事？", [["订错店了，居然也顺利吃上了饭", ["study", "hacker", "seal"]], ["有人说了一句让我记到现在的话", ["flower", "sword", "fate"]], ["散场后独自走回家那段路", ["rain", "seal", "sword"]], ["蜡烛刚点好，就被空调吹灭了", ["dj", "fate", "hacker"]]]],
-  ["你说“随便吃点”，朋友以为你嫌他们选的店差。你第一句怎么接？", [["“我只是饿了，楼下吃碗面都行。”", ["hacker", "study", "dj"]], ["“你听成我嫌这家不好了？”", ["flower", "sword", "hacker"]], ["“行，那我们今晚必须吃顿大的！”", ["dj", "seal", "fate"]], ["先说“没有”，晚点再单独解释", ["rain", "fate", "flower"]]]],
-  ["旧手机壳裂了，你要马上买个新的。哪种最可能进购物车？", [["带支架的，吃饭时正好能看视频", ["seal", "dj", "study"]], ["跟旧款一样的，用着顺手", ["hacker", "study", "sword"]], ["背面有个只有凑近才看得见的小图案", ["flower", "fate", "rain"]], ["配色第一眼就喜欢的，其他都普通", ["sword", "rain", "seal"]]]],
-  ["你发了张精心拍的照片，半天只有一个赞。你先做什么？", [["发给朋友问：“你觉得这张好看吗？”", ["study", "hacker", "flower"]], ["点开再看一遍，自己喜欢就留着", ["seal", "sword", "rain"]], ["关掉手机，晚点再看", ["rain", "fate", "seal"]], ["换成另一张，当第一张重发", ["dj", "study", "fate"]]]],
-  ["周六约好的活动取消了。现在多出一个下午，你先做什么？", [["去那家收藏了很久的店", ["seal", "sword", "flower"]], ["躺回床上，暂时什么也不安排", ["rain", "seal", "fate"]], ["问朋友：“你今天有空吗？”", ["dj", "flower", "fate"]], ["把攒着没拆的快递和杂物收拾掉", ["hacker", "study", "sword"]]]],
-  ["清理抽屉，只能留一样旧东西。你拿走哪个？", [["用了好多年的旧钥匙扣", ["sword", "hacker", "rain"]], ["一张想不起来是哪次拍的合照", ["fate", "seal", "dj"]], ["朋友亲手写给你的生日卡", ["flower", "fate", "rain"]], ["画了一半、一直想画完的画", ["seal", "study", "hacker"]]]],
-  ["朋友吃了你做的面，说“这也太好吃了”。你会接哪句？", [["“我跟你说，醋要最后放。”", ["hacker", "study", "sword"]], ["“这碗三十八，扫码还是现金？”", ["dj", "seal", "study"]], ["“你上次做的炒饭也特别好吃。”", ["flower", "fate", "dj"]], ["“你喜欢就好。”然后记住这个做法", ["rain", "sword", "seal"]]]],
-  ["刚认识的人说，自己喝奶茶也总把珍珠挑出来。你会怎么接？", [["“你是从什么时候开始这么喝的？”", ["hacker", "study", "sword"]], ["“我还知道一家能直接加双份奶盖的。”", ["dj", "seal", "hacker"]], ["当下笑一下，下次点奶茶时再想起对方", ["flower", "sword", "rain"]], ["“真的假的？我以为只有我这样。”", ["fate", "rain", "flower"]]]],
-  ["看完一场等了很久的演出。走出门的那一分钟，你最可能做什么？", [["拉着同伴聊最好看的那一段", ["dj", "flower", "study"]], ["打开相册，确认刚才录上没有", ["fate", "hacker", "study"]], ["戴上耳机，一个人走一小段", ["rain", "flower", "sword"]], ["打开日历看看下一场是哪天", ["seal", "study", "fate"]]]]
+  ['发呆时，你脑子里在放什么？', [
+    ['往事回放', ['rain', 'fate', 'flower']],
+    ['未来预告', ['study', 'hacker', 'seal']],
+    ['自编自演的连续剧', ['seal', 'fate', 'dj']],
+    ['黑屏，什么也没想', ['hacker', 'rain', 'sword']],
+  ]],
+  ['你最藏不住哪种情绪？', [
+    ['开心', ['dj', 'fate', 'flower']],
+    ['嫌弃', ['sword', 'hacker', 'study']],
+    ['委屈', ['flower', 'rain', 'sword']],
+    ['紧张', ['study', 'seal', 'rain']],
+  ]],
+  ['你觉得几个人玩刚刚好？', [
+    ['一个人', ['rain', 'hacker', 'seal']],
+    ['两个人', ['flower', 'fate', 'rain']],
+    ['三五个', ['sword', 'study', 'flower']],
+    ['一大群', ['dj', 'fate', 'seal']],
+  ]],
+  ['听歌时，你更在意什么？', [
+    ['旋律', ['rain', 'sword', 'seal']],
+    ['歌词', ['flower', 'fate', 'study']],
+    ['节奏', ['dj', 'hacker', 'study']],
+    ['嗓音', ['fate', 'sword', 'dj']],
+  ]],
+  ['什么最能让你立刻行动？', [
+    ['突然来了兴致', ['dj', 'seal', 'rain']],
+    ['有人陪我一起', ['fate', 'flower', 'dj']],
+    ['那股不服输的劲儿', ['study', 'sword', 'seal']],
+    ['再不动就来不及了', ['seal', 'hacker', 'study']],
+  ]],
+  ['被夸什么，你最容易暗爽？', [
+    ['有趣', ['dj', 'fate', 'seal']],
+    ['靠谱', ['sword', 'hacker', 'flower']],
+    ['脑子快', ['hacker', 'study', 'dj']],
+    ['有品位', ['rain', 'sword', 'flower']],
+  ]],
+  ['你的演技巅峰是？', [
+    ['装忙', ['hacker', 'study', 'sword']],
+    ['装睡', ['seal', 'rain', 'dj']],
+    ['装懂', ['study', 'hacker', 'fate']],
+    ['装不在乎', ['flower', 'sword', 'rain']],
+  ]],
+  ['什么最消耗你的耐心？', [
+    ['一直等不到准信', ['fate', 'study', 'flower']],
+    ['说好的事又变了', ['sword', 'hacker', 'flower']],
+    ['不停被人催', ['seal', 'rain', 'hacker']],
+    ['反复做一样的事', ['dj', 'rain', 'fate']],
+  ]],
+  ['你偏爱哪种结局？', [
+    ['皆大欢喜', ['flower', 'dj', 'sword']],
+    ['最后一秒反转', ['hacker', 'study', 'dj']],
+    ['有点遗憾，后劲很大', ['rain', 'flower', 'fate']],
+    ['留白，剩下的自己想', ['seal', 'fate', 'sword']],
+  ]],
+  ['纠结到最后，你通常怎么选？', [
+    ['跟着第一感觉走', ['sword', 'dj', 'seal']],
+    ['把利弊比一比', ['study', 'hacker', 'sword']],
+    ['听朋友的建议', ['flower', 'fate', 'rain']],
+    ['随机选一个', ['fate', 'dj', 'seal']],
+  ]],
+  ['你的爱好换得勤吗？', [
+    ['隔几天就换一个', ['dj', 'seal', 'hacker']],
+    ['认准一个，能玩好几年', ['sword', 'study', 'flower']],
+    ['来来回回就那几个', ['fate', 'rain', 'dj']],
+    ['很少对什么特别着迷', ['hacker', 'seal', 'rain']],
+  ]],
+  ['心烦时，你希望别人怎么做？', [
+    ['让我自己待会儿', ['rain', 'seal', 'sword']],
+    ['听我吐槽', ['flower', 'dj', 'fate']],
+    ['帮我想办法', ['hacker', 'study', 'sword']],
+    ['逗我笑', ['dj', 'flower', 'fate']],
+  ]],
+  ['你最想自带哪种天赋？', [
+    ['看一遍就会', ['study', 'hacker', 'seal']],
+    ['跟谁都聊得来', ['fate', 'dj', 'flower']],
+    ['沾枕头就睡着', ['seal', 'study', 'rain']],
+    ['说放下就能放下', ['rain', 'flower', 'sword']],
+  ]],
+  ['哪种遗憾最让你耿耿于怀？', [
+    ['差一点就赢了', ['study', 'seal', 'dj']],
+    ['有些话没说出口', ['flower', 'rain', 'fate']],
+    ['还没试就放弃了', ['sword', 'seal', 'study']],
+    ['一直没弄清为什么', ['hacker', 'fate', 'rain']],
+  ]],
+  ['给生活加个按键，你选哪个？', [
+    ['暂停', ['seal', 'hacker', 'sword']],
+    ['撤回', ['study', 'flower', 'hacker']],
+    ['快进', ['hacker', 'study', 'dj']],
+    ['重播', ['fate', 'rain', 'sword']],
+  ]],
 ];
 
 export const types = [
